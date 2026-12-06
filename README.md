@@ -44,12 +44,12 @@ The city map uses OpenStreetMap tiles and plots complaints with saved coordinate
 
 Administrators can open **Users & Access** to list accounts and assign citizen or department staff roles; department staff also need a department assignment. The signed-in administrator and other administrator accounts are protected from changes by government administrators. **Settings** lets each user update their name and change their password after confirming the current password.
 
-## Free public deployment (Render + private GitHub)
+## Free public deployment (Render + public GitHub)
 
 The root `Dockerfile` builds the frontend and API into one Render web service, so the website and API share one public domain. The service can run while this computer is off. Render's Free web service sleeps after 15 minutes without traffic and can take about a minute to wake up. Deployment uses a private GitHub repository as the source; Render hosts and runs the app. The `.gitignore` and `.dockerignore` files exclude local environment files and dependencies.
 
 1. Before making the site public, change the administrator password in **Settings**.
-2. Create a **private** GitHub repository and push this project to it. Do not upload `server/.env`; it is excluded by `.gitignore`.
+2. Publish the GitHub repository and push this project to it. Do not upload `server/.env`; it is excluded by `.gitignore`.
 3. In Render, connect the GitHub repository and create a Blueprint from its `render.yaml`. The Blueprint uses a Free Docker web service and generates `JWT_SECRET`.
 4. In the Render service's **Environment** settings, set `MONGODB_URI` to the MongoDB Atlas connection string. Never put secrets in source files or chat.
 5. In Render, open the service's **Connect → Outbound** panel and copy its regional IP ranges. Add those ranges in MongoDB Atlas under **Security → Network Access**. Do not use `0.0.0.0/0`.
