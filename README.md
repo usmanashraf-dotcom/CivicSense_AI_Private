@@ -46,7 +46,7 @@ Administrators can open **Users & Access** to list accounts and assign citizen o
 
 ## Free public deployment (Render + public GitHub)
 
-The root `Dockerfile` builds the frontend and API into one Render web service, so the website and API share one public domain. The service can run while this computer is off. Render's Free web service sleeps after 15 minutes without traffic and can take about a minute to wake up. Deployment uses a private GitHub repository as the source; Render hosts and runs the app. The `.gitignore` and `.dockerignore` files exclude local environment files and dependencies.
+The root `Dockerfile` builds the frontend and API into one Render web service, so the website and API share one public domain. The service can run while this computer is off. Render's Free web service sleeps after 15 minutes without traffic and can take about a minute to wake up. Deployment uses a public GitHub repository as the source; Render hosts and runs the app. The `.gitignore` and `.dockerignore` files exclude local environment files and dependencies.
 
 1. Before making the site public, change the administrator password in **Settings**.
 2. Publish the GitHub repository and push this project to it. Do not upload `server/.env`; it is excluded by `.gitignore`.
